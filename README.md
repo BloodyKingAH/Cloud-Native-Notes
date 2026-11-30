@@ -10,7 +10,7 @@ Developer -> GitHub -> Jenkins (CI + Pytest Coverage + SonarQube + Trivy) -> Doc
 
 ## Release Channel
 - Active Strategy: Blue-Green Deployment (v1.0.0)
-- Pipeline Status: Initial Application Baseline
+- Pipeline Status: Green Environment Canary Verified (v1.0.1-green)
 
 ## Quick Local Run
 ```bash
