@@ -10,12 +10,13 @@ Developer -> GitHub -> Jenkins (CI + Pytest Coverage + SonarQube + Trivy) -> Doc
 
 ## Release Channel
 - Active Strategy: Blue-Green Deployment (v1.0.0)
-- Pipeline Status: Blue Environment Staging Ready (v1.0.1-blue)
+- Pipeline Status: Blue Environment Staging Ready & Green Environment Verified (v1.0.1)
 
 ## Quick Local Run
-```bash
+~~~bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 pytest -v --cov=app
 cp .env.example .env
 gunicorn --bind 0.0.0.0:5000 --workers 2 wsgi:app
+~~~
