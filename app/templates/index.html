@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudNotes — Cloud-Native Notes Application</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-brand">
+      <span class="logo">CloudNotes</span>
+      <span class="badge badge-{{ deployment_color }}">
+        v{{ app_version }} · {{ deployment_color | upper }}
+      </span>
+    </div>
+    <div id="nav-user" class="nav-user hidden">
+      <span id="welcome-user"></span>
+      <button id="logout-btn" class="btn btn-outline">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="alert-box" class="alert hidden" role="alert"></div>
+
+    <!-- Authentication Section -->
+    <section id="auth-section" class="auth-card">
+      <div class="auth-tabs">
+        <button id="tab-login" class="tab-btn active" type="button">Sign In</button>
+        <button id="tab-register" class="tab-btn" type="button">Create Account</button>
+      </div>
+
+      <form id="login-form" class="form-stack">
+        <h2>Welcome Back</h2>
+        <label>
+          Username or Email
+          <input type="text" id="login-username" required autocomplete="username" placeholder="Enter username or email" />
+        </label>
+        <label>
+          Password
+          <input type="password" id="login-password" required autocomplete="current-password" placeholder="Enter password" />
+        </label>
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+
+      <form id="register-form" class="form-stack hidden">
+        <h2>Create Account</h2>
+        <label>
+          Username
+          <input type="text" id="reg-username" required minlength="3" placeholder="e.g. vansh" />
+        </label>
+        <label>
+          Email
+          <input type="email" id="reg-email" required placeholder="you@example.com" />
+        </label>
+        <label>
+          Password (min 6 chars)
+          <input type="password" id="reg-password" required minlength="6" placeholder="Create strong password" />
+        </label>
+        <button type="submit" class="btn btn-primary">Register &amp; Sign In</button>
+      </form>
+    </section>
+
+    <!-- Notes Workspace Section -->
+    <section id="notes-section" class="workspace hidden">
+      <div class="editor-card">
+        <h2 id="editor-heading">New Note</h2>
+        <form id="note-form" class="form-stack">
+          <input type="hidden" id="note-id" />
+          <div class="form-row">
+            <label class="flex-2">
+              Title
+              <input type="text" id="note-title" required maxlength="200" placeholder="Note title..." />
+            </label>
+            <label class="flex-1">
+              Category
+              <select id="note-category">
+                <option value="General">General</option>
+                <option value="Work">Work</option>
+                <option value="Study">Study</option>
+                <option value="DevOps">DevOps</option>
+                <option value="Personal">Personal</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            Tags (comma-separated)
+            <input type="text" id="note-tags" placeholder="e.g. kubernetes, jenkins, exam" />
+          </label>
+          <label>
+            Content
+            <textarea id="note-content" rows="4" required placeholder="Write your note here..."></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" id="save-note-btn" class="btn btn-primary">Save Note</button>
+            <button type="button" id="cancel-edit-btn" class="btn btn-outline hidden">Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="toolbar">
+        <input type="search" id="search-input" placeholder="Search notes by title, content, or tags..." />
+        <select id="filter-category">
+          <option value="All">All Categories</option>
+          <option value="General">General</option>
+          <option value="Work">Work</option>
+          <option value="Study">Study</option>
+          <option value="DevOps">DevOps</option>
+          <option value="Personal">Personal</option>
+        </select>
+        <span id="note-count" class="note-count">0 notes</span>
+      </div>
+
+      <div id="notes-grid" class="notes-grid"></div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

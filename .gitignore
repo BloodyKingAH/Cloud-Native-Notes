@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.egg-info/
+
+# Environment & Secrets (NEVER commit real secrets)
+.env
+.env.local
+*.pem
+*.key
+k8s/base/secret.yaml
+terraform/terraform.tfvars
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.backup
+
+# Local SQLite database
+instance/
+*.db
+*.sqlite3
+
+# IDE & OS
+.vscode/
+.DS_Store
+Thumbs.db
