@@ -1,0 +1,49 @@
+services:
+  jenkins:
+    build:
+      context: .
+      dockerfile: Dockerfile.jenkins
+    container_name: cloudnotes-jenkins
+    # Running as root in local WSL2 dev ensures clean access to /var/run/docker.sock
+    # (The application container itself remains strictly non-root uid=1001)
+    user: root
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    environment:
+      JAVA_OPTS: "-Xmx512m -Xms256m -Djenkins.install.runSetupWizard=true"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    mem_limit: 1024m
+    networks:
+      - ci-net
+
+  sonarqube:
+    image: sonarqube:community
+    container_name: cloudnotes-sonarqube
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+    environment:
+      SONAR_WEB_JAVAOPTS: "-Xmx384m -Xms128m"
+      SONAR_CE_JAVAOPTS: "-Xmx384m -Xms128m"
+      SONAR_SEARCH_JAVAOPTS: "-Xmx384m -Xms128m"
+    volumes:
+      - sonarqube_data:/opt/sonarqube/data
+      - sonarqube_extensions:/opt/sonarqube/extensions
+      - sonarqube_logs:/opt/sonarqube/logs
+    mem_limit: 1700m
+    networks:
+      - ci-net
+
+volumes:
+  jenkins_home:
+  sonarqube_data:
+  sonarqube_extensions:
+  sonarqube_logs:
+
+networks:
+  ci-net:
+    driver: bridge
