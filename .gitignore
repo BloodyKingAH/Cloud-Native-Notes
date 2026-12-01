@@ -30,3 +30,7 @@ instance/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# CI & Static Analysis Reports
+reports/
+.scannerwork/
