@@ -34,3 +34,10 @@ Thumbs.db
 # CI & Static Analysis Reports
 reports/
 .scannerwork/
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
