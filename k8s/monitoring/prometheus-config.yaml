@@ -1,0 +1,67 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+  namespace: monitoring
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 15s
+      evaluation_interval: 15s
+
+    rule_files:
+      - /etc/prometheus/alert-rules.yml
+
+    scrape_configs:
+      - job_name: prometheus
+        static_configs:
+          - targets: ["localhost:9090"]
+
+      - job_name: cloudnotes-pods
+        kubernetes_sd_configs:
+          - role: pod
+            namespaces:
+              names: ["cloudnotes"]
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape]
+            action: keep
+            regex: "true"
+          - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_path]
+            action: replace
+            target_label: __metrics_path__
+            regex: (.+)
+          - source_labels: [__meta_kubernetes_pod_ip, __meta_kubernetes_pod_annotation_prometheus_io_port]
+            action: replace
+            regex: (.+);(.+)
+            replacement: $1:$2
+            target_label: __address__
+          - source_labels: [__meta_kubernetes_namespace]
+            target_label: namespace
+          - source_labels: [__meta_kubernetes_pod_name]
+            target_label: pod
+          - source_labels: [__meta_kubernetes_pod_label_app]
+            target_label: app
+          - source_labels: [__meta_kubernetes_pod_label_version]
+            target_label: version
+
+  alert-rules.yml: |
+    groups:
+      - name: cloudnotes-alerts
+        rules:
+          - alert: NotesAppTargetDown
+            expr: up{job="cloudnotes-pods"} == 0
+            for: 1m
+            labels:
+              severity: critical
+            annotations:
+              summary: "Cloud-Native Notes pod down"
+              description: "Pod {{ $labels.pod }} ({{ $labels.version }}) is unreachable for over 1 minute."
+
+          - alert: NotesAppHighMemory
+            expr: process_resident_memory_bytes{job="cloudnotes-pods"} > 200000000
+            for: 2m
+            labels:
+              severity: warning
+            annotations:
+              summary: "High memory usage on Cloud-Native Notes pod"
+              description: "Pod {{ $labels.pod }} exceeds 200 MB resident memory."
