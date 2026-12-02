@@ -1,0 +1,38 @@
+replicaCount: 2
+
+image:
+  repository: vanshdhaka/cloud-native-notes
+  tag: "1.0.1"
+  pullPolicy: IfNotPresent
+
+deploymentColor: blue
+
+serviceAccount:
+  name: notes-app-sa
+
+service:
+  type: NodePort
+  port: 80
+  targetPort: 5000
+  nodePort: 30080
+
+ingress:
+  enabled: true
+  className: nginx
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
+
+existingConfigMap: cloudnotes-config
+existingSecret: cloudnotes-secret
